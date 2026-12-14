@@ -1,12 +1,119 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fantas mvegallery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5f2">
+  <title>Fantas mvegallery — Moving Image Gallery</title>
+  <meta name="description" content="An editorial moving image gallery exploring space, light and motion.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <h1>Fantas mvegallery</h1>
-  <p>页面设计中。</p>
+  <!-- WebGL 画布固定在底层，图片以 OGL mesh 渲染 -->
+  <div class="ogl-canvas" id="gl-wrap" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span>Fantas</span><span>mvegallery</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <button type="button" data-nav="index" class="is-active">Index</button>
+      <button type="button" data-nav="info">Info</button>
+    </nav>
+    <div class="header-meta"><span id="headerYear">2026</span></div>
+  </header>
+
+  <main id="top">
+    <!-- 首屏 -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero__eyebrow"><span>Moving Image Gallery</span><span>Vol. 01</span></div>
+      <h1 class="hero__title">
+        <span class="line"><span>Fantas</span></span>
+        <span class="line"><span>mvegallery</span></span>
+      </h1>
+      <p class="hero__sub">Designer &amp; Interior architect — from the Basque coast to Paris</p>
+      <p class="hero__note">An editorial study of space, light and motion.</p>
+
+      <button class="discover" id="discover" type="button" aria-label="Discover the gallery">
+        <span class="discover__shape"><span class="discover__inner"></span></span>
+        <span class="discover__label"><span data-label-in>Discover</span><span data-label-out>Explore</span></span>
+      </button>
+      <div class="hero__corner hero__corner--tl"></div>
+      <div class="hero__corner hero__corner--tr"></div>
+      <div class="hero__corner hero__corner--bl"></div>
+      <div class="hero__corner hero__corner--br"></div>
+    </section>
+
+    <!-- 滚动空间：高度由 JS 根据作品数量设置 -->
+    <div class="scroll-space" id="scroll-space" aria-hidden="true"></div>
+
+    <!-- Slider HUD -->
+    <div class="hud" id="hud" aria-hidden="true">
+      <div class="hud__counter"><b id="counter-current">01</b><span>/</span><span id="counter-total">06</span></div>
+      <div class="hud__title" id="hud-title">The Street</div>
+      <button class="explore" id="explore" type="button">Explore <span aria-hidden="true">↗</span></button>
+
+      <aside class="categories" id="categories" aria-label="Categories"></aside>
+
+      <div class="minimap" id="minimap" aria-label="Project thumbnails"></div>
+
+      <div class="display-mode" role="group" aria-label="Display mode">
+        <span class="display-mode__label">Display mode</span>
+        <button type="button" data-mode="slider" class="is-active">Slider</button>
+        <button type="button" data-mode="grid">Grid</button>
+      </div>
+    </div>
+
+    <!-- Grid 视图 -->
+    <section class="grid-view" id="grid-view" aria-label="Grid view" data-lenis-prevent hidden></section>
+
+    <!-- Info 面板 -->
+    <section class="info-view" id="info-view" aria-label="Information" data-lenis-prevent hidden>
+      <button class="panel-close" type="button" data-close="info" aria-label="Close">Close ✕</button>
+      <div class="info-view__inner">
+        <p class="info-view__kicker">Fantas mvegallery — Vol. 01</p>
+        <h2>Moving images,<br><em>considered slowly.</em></h2>
+        <p class="info-view__body">
+          A small archive of spaces, objects and scenes. Each project is presented as a sequence rather
+          than a single frame, so that the work can be read the way it was made — through movement,
+          light and time.
+        </p>
+        <dl class="info-view__meta">
+          <div><dt>Edition</dt><dd>01 / 2026</dd></div>
+          <div><dt>Format</dt><dd>WebGL / Editorial</dd></div>
+          <div><dt>Index</dt><dd>Six projects</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 项目详情 -->
+    <section class="project-panel" id="project-panel" aria-label="Project detail" data-lenis-prevent hidden>
+      <button class="panel-close" type="button" data-close="project" aria-label="Close project">Close ✕</button>
+      <div class="project-panel__hero" id="project-hero"></div>
+      <div class="project-panel__content">
+        <p class="project-panel__kicker"><span id="project-category"></span><span id="project-year"></span></p>
+        <h2 id="project-title"></h2>
+        <p class="project-panel__subtitle" id="project-subtitle"></p>
+        <p class="project-panel__description" id="project-description"></p>
+        <div class="project-panel__footer"><span>Fantas mvegallery</span><span id="project-index"></span></div>
+      </div>
+    </section>
+
+    <!-- Hero 转场层 -->
+    <div class="transition-layer" id="transition-layer" aria-hidden="true">
+      <div class="transition-overlay" id="transition-overlay"></div>
+    </div>
+  </main>
+
+  <noscript>
+    <div class="noscript">This gallery requires JavaScript. Please enable it to view the projects.</div>
+  </noscript>
+
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
