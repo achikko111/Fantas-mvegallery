@@ -1,85 +1,54 @@
 /**
- * 站点内容配置 —— 唯一需要编辑的文件（后续替换图片时只改这里 + 放入 assets/）
- *
- * image: 可选。留空 '' 时使用程序化占位纹理；
- *        填入 './assets/01.jpg' 等路径后自动加载本地图片。
- * palette: 程序化占位纹理的配色 [背景, 主色, 辅色]。
+ * 站点内容配置 —— 唯一需要编辑的文件
+ * image: 本地图片路径。替换为你自己的图片时，覆盖 assets/ 下的同名文件即可。
+ * 同一张图片会同时用于：加载菱形动画、Slider、Grid、详情页。
  */
 export const SITE = {
   name: 'Fantas mvegallery',
-  role: 'Moving Image Gallery',
-  tagline: 'An editorial study of space, light and motion.',
-  intro: 'A moving image gallery',
+  role: 'Designer & Interior architect',
+  tagline: 'Interior architecture, objects and images.',
   year: '2026',
 };
 
-export const PROJECTS = [
-  {
-    slug: 'the-street',
-    title: 'The Street',
-    subtitle: 'Reflexion or reflection?',
-    category: 'Interior Architecture & Residential',
-    year: '2026',
-    image: '',
-    palette: ['#c9c2b6', '#4a5b57', '#e8dcd0'],
-    description:
-      'A study of the threshold between interior and exterior. Light is treated as a material: it bends across surfaces, softens edges, and slowly redraws the architecture over the course of a day.',
-  },
-  {
-    slug: 'still-water',
-    title: 'Still Water',
-    subtitle: 'On the surface of silence',
-    category: 'Interior Architecture & Residential',
-    year: '2026',
-    image: '',
-    palette: ['#b8c4c3', '#2f4a52', '#dfe6e2'],
-    description:
-      'A quiet room organised around a single reflected plane. Every object is placed in relation to its double, and the composition only resolves when the viewer begins to move.',
-  },
-  {
-    slug: 'soft-monument',
-    title: 'Soft Monument',
-    subtitle: 'Weight without hardness',
-    category: 'Furniture & Object Design',
-    year: '2025',
-    image: '',
-    palette: ['#d7cdc0', '#7a5a4c', '#efe6da'],
-    description:
-      'Furniture conceived as gentle monuments — monumental in presence, soft in touch. Curved volumes hold the eye without demanding attention, and shadows do the structural work.',
-  },
-  {
-    slug: 'north-light',
-    title: 'North Light',
-    subtitle: 'A room drawn by the sky',
-    category: 'Interior Architecture & Residential',
-    year: '2025',
-    image: '',
-    palette: ['#c4ccd4', '#3c4a63', '#e7e9ec'],
-    description:
-      'The space is calibrated to the cool, even light of the north. Materials were selected for how they hold that light: lime plaster, pale oak, brushed steel, and linen.',
-  },
-  {
-    slug: 'after-hours',
-    title: 'After Hours',
-    subtitle: 'The building at rest',
-    category: 'Set Design & Scenography',
-    year: '2025',
-    image: '',
-    palette: ['#a9a6ad', '#33323d', '#d8d2d8'],
-    description:
-      'An exploration of architecture after occupation. Windows keep a last trace of warmth, the street keeps a last trace of movement, and the scene sits between function and memory.',
-  },
-  {
-    slug: 'terracotta',
-    title: 'Terracotta',
-    subtitle: 'Earth, held in a frame',
-    category: 'Furniture & Object Design',
-    year: '2024',
-    image: '',
-    palette: ['#d8b6a0', '#8a4a37', '#f0ddd0'],
-    description:
-      'A collection shaped by hand and by gravity. The surfaces carry the small irregularities of making, so that each piece records the pressure and patience of its own production.',
-  },
+const CAT = {
+  all: 'All categories',
+  interior: 'Interior Architecture & Residential',
+  retail: 'Retail & Commercial',
+  furniture: 'Furniture & Object Design',
+  photo: 'Photography & Communication',
+};
+
+export const CATEGORIES = [
+  { id: 'all', label: CAT.all },
+  { id: 'interior', label: CAT.interior },
+  { id: 'retail', label: CAT.retail },
+  { id: 'furniture', label: CAT.furniture },
+  { id: 'photo', label: CAT.photo },
 ];
 
-export const CATEGORIES = [...new Set(PROJECTS.map((p) => p.category))];
+const TITLES = [
+  ['The Light Fixture', 'furniture'], ['Night Pool', 'interior'], ['The Rooftop', 'interior'],
+  ['Villa Rizzo', 'retail'], ['Folded Steel', 'furniture'], ['The White Room', 'interior'],
+  ['Silk Study', 'furniture'], ['Soft Architecture', 'interior'], ['Courtyard House', 'interior'],
+  ['Gallery No. 4', 'photo'], ['The Archive', 'interior'], ['Maison Bleue', 'interior'],
+  ['Concrete & Linen', 'interior'], ['Red Chair', 'furniture'], ['The Passage', 'photo'],
+  ['North Studio', 'interior'], ['Blue Print', 'photo'], ['Tower View', 'interior'],
+  ['The Complex', 'interior'], ['Lakeside', 'interior'], ['Valley House', 'interior'],
+  ['Skyline', 'photo'], ['Corner Shop', 'retail'], ['Showroom', 'retail'],
+  ['The Lamp', 'furniture'], ['Open Window', 'interior'], ['Marble Study', 'furniture'],
+  ['Little Theatre', 'retail'], ['Terracotta', 'furniture'], ['Winter Light', 'interior'],
+];
+
+export const PROJECTS = TITLES.map(([title, cat], i) => ({
+  slug: `project-${String(i + 1).padStart(2, '0')}`,
+  index: i,
+  title,
+  subtitle: 'A study of space, light and material.',
+  category: CAT[cat],
+  categoryId: cat,
+  year: String(2022 + (i % 5)),
+  image: `./assets/${String(i + 1).padStart(2, '0')}.jpg`,
+  description:
+    `${title} — an exploration of the relationship between interior space and the light that defines it. ` +
+    `Materials were chosen for how they hold shadow and time, allowing the architecture to be read slowly, frame by frame.`,
+}));
