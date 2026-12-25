@@ -44,3 +44,15 @@ python -m http.server 8000
 ## Version
 
 - `site-v1` — initial published version (2026-12-14).
+
+## Android app releases · 同映（双人电影学期胶卷）
+
+**当前版本：`v0.2.4-7`（0.2.4+7）** — [下载 APK](https://github.com/achikko111/Fantas-mvegallery/releases/download/v0.2.4-7/Together-film-diary-0.2.4-arm64.apk) · 1 个 Release
+
+| 标签 | 版本 | 日期 | 说明 |
+|---|---|---|---|
+| `v0.2.4-7`（当前） | 0.2.4+7 | 2026-12-24 | 3D 相机精致化与待机斜视角、动画流畅度优化、四种复古相纸与原比例海报灯箱、月/天书写下划线 |
+
+安装：下载 `Together-film-diary-0.2.4-arm64.apk`（arm64-v8a，Android 7.0+，debug 签名）覆盖安装即可，同签名可直接升级且保留本地数据。校验文件见 Release 附件 `SHA256SUMS.txt`。
+
+SHA-256：`e07c1749a09e2010ad36f622da18b90fad8aca349c06735bd812685c6cc1639b`
